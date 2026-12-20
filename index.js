@@ -9,7 +9,7 @@ const cors = require('cors')
 connectDB()
 
 app.use(express.json())
-app.use(cors({origin:"https://crud-97-client.vercel.app"}))
+app.use(cors({origin:process.env.FRONTEND_URL}))
 app.use('/api/v1', userRouter)
 app.listen(port, ()=>{
     console.log(`Server is up and running on port ${port}`)
